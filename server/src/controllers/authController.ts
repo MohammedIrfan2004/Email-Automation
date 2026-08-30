@@ -5,8 +5,15 @@ import { DEMO_USER, mockDataService } from '../services/mockDataService.js';
 
 export class AuthController {
   public getGoogleAuthUrl(req: Request, res: Response) {
-    const url = authService.getAuthUrl();
-    res.json({ url });
+    try {
+      const url = authService.getAuthUrl();
+      res.json({ url });
+    } catch (err: any) {
+      console.error('Google OAuth setup error:', err?.message);
+      return res.status(503).json({
+        error: err?.message || 'Google OAuth is not configured.'
+      });
+    }
   }
 
   public async handleGoogleCallback(req: Request, res: Response) {

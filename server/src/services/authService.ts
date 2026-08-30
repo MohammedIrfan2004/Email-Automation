@@ -25,13 +25,28 @@ export class AuthService {
   constructor() {
     this.loadUsers();
 
-    if (env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) {
+    if (this.isGoogleOAuthConfigured()) {
       this.oauth2Client = new google.auth.OAuth2(
         env.GOOGLE_CLIENT_ID,
         env.GOOGLE_CLIENT_SECRET,
         env.GOOGLE_REDIRECT_URI
       );
     }
+  }
+
+  private isGoogleOAuthConfigured(): boolean {
+    const clientId = env.GOOGLE_CLIENT_ID?.trim();
+    const clientSecret = env.GOOGLE_CLIENT_SECRET?.trim();
+
+    const placeholderPattern = /(your_google_client_id|your_google_client_secret|example|placeholder|replace_me)/i;
+
+    return Boolean(
+      clientId &&
+        clientSecret &&
+        clientId.includes('.apps.googleusercontent.com') &&
+        !placeholderPattern.test(clientId) &&
+        !placeholderPattern.test(clientSecret)
+    );
   }
 
   private loadUsers(): void {
@@ -114,8 +129,9 @@ export class AuthService {
 
   public getAuthUrl(): string {
     if (!this.oauth2Client) {
-      // If OAuth credentials are not provided, return direct demo link hint
-      return `${env.CLIENT_ORIGIN}/?mode=demo_fallback`;
+      throw new Error(
+        'Google OAuth is not configured. Add valid GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET values to server/.env and restart the backend.'
+      );
     }
 
     const scopes = [

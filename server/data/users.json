@@ -4,5 +4,17 @@
     "name": "irfan",
     "email": "irfanmohammed34316@gmail.com",
     "passwordHash": "22548d992ab2bbbe7f04168572b9cf849870b0d176f580bbd0c7b182ade50b4c"
+  },
+  {
+    "id": "abd4e4f2-7d47-4b48-a9e3-b9ea3a9974f3",
+    "name": "Alice Example",
+    "email": "alice@example.com",
+    "passwordHash": "a109e36947ad56de1dca1cc49f0ef8ac9ad9a7b1aa0df41fb3c4cb73c1ff01ea"
+  },
+  {
+    "id": "e61c0e3e-933d-40b9-96f5-f699a0956362",
+    "name": "Alice Example",
+    "email": "duplicate@example.com",
+    "passwordHash": "a109e36947ad56de1dca1cc49f0ef8ac9ad9a7b1aa0df41fb3c4cb73c1ff01ea"
   }
 ]

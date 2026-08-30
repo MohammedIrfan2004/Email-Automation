@@ -35,13 +35,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const loginWithGoogle = async () => {
     try {
       const url = await authApi.getAuthUrl();
-      if (url.includes('mode=demo_fallback')) {
-        await activateDemo();
-      } else {
-        window.location.href = url;
-      }
+      window.location.href = url;
     } catch (err) {
       console.error('Login redirection failed:', err);
+      throw err;
     }
   };
 
