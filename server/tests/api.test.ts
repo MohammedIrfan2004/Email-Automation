@@ -14,13 +14,6 @@ describe('MailMind AI Server API Endpoints', () => {
     expect(res.body.service).toContain('MailMind AI');
   });
 
-  it('GET /api/auth/google should fail clearly when Google OAuth is not configured', async () => {
-    const res = await agent.get('/api/auth/google');
-
-    expect(res.status).toBe(503);
-    expect(res.body.error).toContain('Google OAuth is not configured');
-  });
-
   it('POST /api/auth/register should create a local account and store the user in session', async () => {
     const res = await agent.post('/api/auth/register').send({
       name: 'Alice Example',

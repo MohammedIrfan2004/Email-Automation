@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { EmailThread, ReplyResponse, ThreadAnalysis, UserProfile } from '../types';
 
-const apiBase = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+const apiBase = 'https://email-automation-1-8ges.onrender.com';
 
 export const api = axios.create({
   baseURL: apiBase ? `${apiBase}/api` : '/api',
